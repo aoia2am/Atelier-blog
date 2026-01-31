@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="max-w-md mx-auto bg-white/60 backdrop-blur-md p-8 border border-white/30 text-center">
+  <h2 class="text-xl font-serif text-slate-700 mb-6 italic">Delete Creation?</h2>
+  <p class="text-sm text-slate-400 mb-8">「{{ object.title }}」を削除してもよろしいですか？<br>この操作は取り消せません。</p>
+
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-error w-full rounded-none mb-4">DELETE</button>
+    <a href="{% url 'post_detail' object.pk %}" class="btn btn-ghost w-full rounded-none">CANCEL</a>
+  </form>
+</div>
+{% endblock %}

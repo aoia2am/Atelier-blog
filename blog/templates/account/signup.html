@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="max-w-md mx-auto py-12">
+    <div class="bg-white/60 backdrop-blur-xl p-10 border border-white/30 shadow-2xl rounded-none">
+        <h2 class="text-3xl font-serif text-slate-700 mb-2 text-center">Sign Up</h2>
+        <p class="text-xs text-slate-400 text-center mb-8 tracking-widest uppercase font-serif">>Open your Atelier -あなたのアトリエを作りましょう-</p>
+
+        <form method="POST" action="{% url 'account_signup' %}" class="space-y-4">
+            {% csrf_token %}
+
+            {% if form.errors %}
+            <div class="p-3 bg-red-50 border border-red-100 text-red-500 text-[10px] font-serif mb-4">
+                {{ form.errors }}
+            </div>
+            {% endif %}
+
+            {% for field in form %}
+                <div class="form-control">
+                    <label class="label">
+                        <span class="label-text font-serif text-slate-500 italic">
+                            {{ field.label }}{% if not field.field.required %}(任意){% endif %}
+                        </span>
+                    </label>
+
+                    <input type="{{ field.field.widget.input_type }}" 
+                    name="{{field.name}}" 
+                    id="{{field.id_for_label}}"
+                    class="input input-bordered bg-white/50 rounded-none focus:border-slate-400 outline-none w-full">
+
+                    {% if field.help_text %}
+                        <p class="text-[10px] text-slate-400 mt-1">{{field.help_text|safe}}</p>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <div class="pt-6">
+                <button type="submit" class="btn w-full bg-slate-700 text-white rounded-none border-none hover:bg-slate-800 transition-all font-serif tracking-widest">REGISTER</button>
+            </div>
+        </form>
+
+        <div class="mt-8 text-center border-t border-slate-100 pt-6">
+            <p class="text-sm text-slate-400 font-serif italic">
+                Already have an account?
+            </p>
+            <a href="{% url 'account_login' %}" class="text-blue-400 hover:underline">Sign In</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

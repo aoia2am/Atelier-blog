@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<article class="max-w-3xl mx-auto bg-white/60 backdrop-blur-md p-8 md:p-16 shadow-sm border border-white/30">
+  <div class="lex items-center justify-between mb-8 text-xs tracking-[0.2em] text-slate-400 uppercase">
+    <span>{{ post.get_category_display }}</span>
+    <span>{{ post.created_at|date:"Y.m.d" }}</span>
+  </div>
+
+  <h1 class="text-4xl font-serif font-bold text-slate-700 leading-tight mb-12 text-center">{{post.title}}</h1>
+
+  {% if post.image %}
+    <div class="mb-12">
+      <img src="{{ post.image.url }}" alt="{{post.title}}" class="w-full h-auto opacity-95">
+    </div>
+  {% endif %}
+
+  <div class="prose prose-slate max-w-none text-slate-600 leading-loose font-serif">
+    {{post.content|linebreaks}}
+  </div>
+
+  {% if user == post.author %}
+  <div class="mt-12 flex justify-end gap-4 border-t border-slate-100 pt-6">
+    <a href="{% url 'post_edit' post.pk %}" class="text-xs tracking-widest text-slate-400 hover:text-slate-600 underline">EDIT</a>
+    <a href="{% url 'post_delete' post.pk %}" class="text-xs tracking-widest text-red-300 hover:text-red-500 underline">DELETE</a>
+  </div>
+  {% endif %}
+
+  <div class="mt-20 border-t border-slate-100 pt-8 text-center">
+    <a href="{% url 'post_list' %}" class="text-xs tracking-widest text-slate-400 hover:text-blue-400 transition-colors">
+      ← BACK TO EXPLORATION
+    </a>
+  </div>
+  
+</article>
+
+
+{% endblock %}

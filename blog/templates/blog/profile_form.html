@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-2xl mx-auto bg-white/60 backdrop-blur-md p-8 border border-white/30 shadow-sm">
+  <h2 class="text-2xl font-serif text-slate-700 mb-8 border-b border-slate-100 pb-4 text-center">Edit Profile</h2>
+  <form method="post" enctype="multipart/form-data" class="space-y-6">
+    {% csrf_token %}
+
+    <div class="form-control">
+      <label class="label"><span class="label-text font-serif text-slate-500">自己紹介</span></label>
+      <textarea name="bio" class="textarea textarea-bordered bg-white/50 rounded-none h-32 focus:border-blue-200 outline-none">{{form.bio.value|default:''}}</textarea>
+    </div>
+
+    <div class="form-control">
+      <label class="label"><span class="label-text font-serif text-slate-500">プロフィール画像</span></label>
+      <input type="file" name="avatar" class="file-input file-input-bordered bg-white/50 rounded-none w-full">
+    </div>
+
+    <!-- 変更した点　1/27 16:45時点 -->
+    <div class="form-control">
+      <label class="label">
+        <span class="label-text font-serif text-slate-500">
+          X (Twitter) URL
+        </span>
+      </label>
+      <input type="url" name="x_url" value="{{ form.x_url.value|default:'' }}" placeholder="https://x.com/your_id" class="input input-bordered bg-white/50 rounded-none">
+    </div>
+
+    <div class="form-control">
+      <label class="label">
+        <span class="label-text font-serif text-slate-500">
+          Instagram URL
+        </span>
+      </label>
+      <input type="url" name="instagram_url" value="{{form.instagram_url.value|default:''}}" placeholder="https://instagram.com/your_id" class="input input-bordered bg-white/50 rounded-none">
+    </div>
+
+    <div class="form-control">
+      <label class="label">
+        <span class="label-text font-serif text-slate-500">
+          Email Adress
+        </span>
+      </label>
+      <input type="email" name="email_adress" value="{{ form.email_adress.value|default:'' }}" placeholder="example@mail.com" class="input input-bordered bg-white/50 rounded-none">
+    </div>
+
+    <!-- ここまで -->
+    <div class="pt-6 flex gap-4">
+      <button type="submit" class="btn flex-1 bg-slate-700 text-white rounded-none border-none hover:bg-slate-800 transition-colors">SAVE CHANGES</button>
+      <a href="{% url 'profile' user.username %}" class="btn flex-1 btn-outline rounded-none border-slate-200 text-slate-400">CANCEL</a>
+    </div>
+  </form>
+
+</div>
+{% endblock %}

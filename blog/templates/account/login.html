@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-md mx-auto py-12">
+    <div class="bg-white/60 backdrop-blur-xl p-10 border border-white/30 shadow-2xl rounded-none">
+        <h2 class="text-3xl font-serif text-slate-700 mb-2 text-center">Login</h2>
+        <p class="text-xs text-slate-400 text-center mb-8 tracking-widest uppercase font-serif">Enter your Atelier
+            -アトリエにようこそ-</p>
+
+        <form method="POST" action="{% url 'account_login' %}" class="space-y-6">
+            {% csrf_token %}
+
+            {% if form.errors %}
+            <div class="p-3 bg-red-50 border border-red-100 text-red-500 text-xs font-serif mb-4">
+                {% if form.non_field_errors %}
+                    {% for error in form.non_field_errors %}
+                        <p>{{error}}</p>
+                    {% endfor %}
+                {% endif %}
+                {% for field in form %}
+                    {% for error in field.errors %}
+                        <p>{{field.label}}:{{error}}</p>
+                    {% endfor %}
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <div class="form-control">
+                <label class="label"><span class="label-text font-serif text-slate-500">User name -あなたの名前-</span></label>
+                <input type="text" name="login"
+                    class="input input-bordered bg-white/50 rounded-none focus:border-slate-400 outline-none transition-all"
+                    required>
+            </div>
+
+            <div class="form-control">
+                <label class="label">
+                    <span class="label-text font-serif text-slate-500 italic">Password</span>
+                </label>
+                <input type="password" name="password" id="id_password"
+                       class="input input-bordered bg-white/50 rounded-none focus:border-slate-400 outline-none w-full" 
+                       required>
+            </div>
+
+            <div class="pt-4">
+                <button type="submit"
+                    class="btn w-full bg-slate-700 text-white rounded-none border-none hover:bg-slate-800 transition-all font-serif tracking-widest">
+                    SIGN IN -あなたのアトリエに入る-
+                </button>
+            </div>
+        </form>
+
+        <div class="mt-8 text-center border-t border-slate-100 pt-6">
+            <p class="text-sm text-slate-400 font-serif italic">
+                Don't have an account?
+                <a href="{% url 'account_signup' %}" class="text-blue-400 hover:underline">Create one</a>
+            </p>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
